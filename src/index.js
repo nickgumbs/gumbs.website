@@ -25,18 +25,14 @@ initWriting();
 // Only the home page has a #content container to render into.
 const container = document.getElementById('content');
 
-// Fetch data (absolute paths so nested writing pages resolve correctly).
-Promise.all([
-  container
-    ? fetch('/data/homepage.json').then((r) => r.json())
-    : Promise.resolve(null),
-  fetch('/conf/config.json')
-    .then((r) => r.json())
-    .catch(() => ({}))
-])
-  .then(([data, config]) => {
-    window.APP_CONFIG = config;
-
+// Fetch homepage data (absolute path so nested writing pages resolve correctly).
+// The API base URL is baked into the bundle at build time (see src/config.js),
+// so there is no runtime config.json to fetch.
+(container
+  ? fetch('/data/homepage.json').then((r) => r.json())
+  : Promise.resolve(null)
+)
+  .then((data) => {
     // Record the visit server-side (no visible counter).
     logVisit();
 

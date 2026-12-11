@@ -1,4 +1,5 @@
 const { merge } = require('webpack-merge');
+const webpack = require('webpack');
 const common = require('./webpack.common.js');
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -29,6 +30,11 @@ module.exports = merge(common, {
     ]
   },
   plugins: [
+    // Relative '/api' works for both staging.gumbs.me and gumbs.me (same-origin,
+    // fronted by each distribution's CloudFront /api/* behavior).
+    new webpack.DefinePlugin({
+      __API_BASE_URL__: JSON.stringify('/api')
+    }),
     new MiniCssExtractPlugin({
       filename: '[name].[contenthash].css'
     }),

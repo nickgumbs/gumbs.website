@@ -70,19 +70,6 @@ module "apigateway" {
   lambda_function_name = module.lambda.function_name
 }
 
-resource "aws_s3_object" "app_config" {
-  bucket       = module.s3.s3_bucket_id
-  key          = "conf/config.json"
-  content_type = "application/json"
-  # Relative path: the browser calls the same origin it loaded from, routed to
-  # API Gateway by the CloudFront /api/* behavior. Raw execute-api URL stays hidden.
-  content = jsonencode({
-    api = {
-      base_url = "/api"
-    }
-  })
-}
-
 data "aws_route53_zone" "hosted_zone" {
   name = var.hosted_zone_name
 }

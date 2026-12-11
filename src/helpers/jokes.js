@@ -1,6 +1,7 @@
 // jokes.js — fetches a "deep thought" and types it out as terminal output.
 
 import { typeInto } from './typewriter';
+import { API_BASE_URL } from '../config';
 
 // The API may send HTML entities (e.g. &quot;); decode to plain text so the
 // typewriter prints real characters rather than entity source.
@@ -26,10 +27,9 @@ function reqListener() {
 
 // Initiate the joke API request
 function getJoke() {
-  if (!window.APP_CONFIG?.api?.base_url) return;
   const oReq = new XMLHttpRequest();
   oReq.addEventListener('load', reqListener);
-  oReq.open('GET', window.APP_CONFIG.api.base_url + '/jokes');
+  oReq.open('GET', API_BASE_URL + '/jokes');
   oReq.send();
 }
 
