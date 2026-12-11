@@ -1,6 +1,6 @@
 <div class='joke-container'>
-  <button class='cta refresh'>{{description}}</button>
-  <div class='joke refresh'>
-    <p id='joke'></p>
-  </div>
+  <button class='joke refresh' type='button' aria-label='Show another deep thought'>
+    <span class='joke-cmd'><span class='prompt'>$</span> {{description}}</span>
+    <span class='joke-output' id='joke'></span>
+  </button>
 </div>

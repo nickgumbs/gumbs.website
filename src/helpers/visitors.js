@@ -1,21 +1,12 @@
 // visitors.js
+// Records a visit server-side. Intentionally has no visible counter — the
+// count is logged via the /visit endpoint but never rendered on the page.
 
-// Handle the request
-function reqListener() {
-  var data = JSON.parse(this.responseText);
-  var count = data['gumbs.me'];
-
-  document.getElementById('count').innerHTML = 'Site Visitor Count: ' + count;
+function logVisit() {
+  const base = window.APP_CONFIG?.api?.base_url;
+  if (!base) return;
+  // Fire-and-forget; failures are non-critical and silently ignored.
+  fetch(base + '/visit').catch(() => {});
 }
 
-// FInitiate the joke API request
-function refreshCount() {
-  if (!window.APP_CONFIG?.api?.base_url) return;
-  var oReq = new XMLHttpRequest();
-  oReq.addEventListener('load', reqListener);
-  oReq.open('GET', window.APP_CONFIG.api.base_url + '/visit');
-  oReq.send();
-}
-
-// Export the functions so they can be used in index.js
-export { refreshCount };
+export { logVisit };

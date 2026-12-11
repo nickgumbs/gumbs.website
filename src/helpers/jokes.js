@@ -1,29 +1,39 @@
-// jokes.js
+// jokes.js — fetches a "deep thought" and types it out as terminal output.
 
-// Handle the request
+import { typeInto } from './typewriter';
+
+// The API may send HTML entities (e.g. &quot;); decode to plain text so the
+// typewriter prints real characters rather than entity source.
+function decodeHtml(str) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = str;
+  return tmp.textContent || '';
+}
+
+// Handle the response
 function reqListener() {
-  var data = JSON.parse(this.responseText);
-  var key = Object.keys(data)[0];
-  var joke = data[key];
-  // Ensure the element exists before setting innerHTML
+  const data = JSON.parse(this.responseText);
+  const key = Object.keys(data)[0];
+  const joke = data[key];
+
   const jokeElement = document.getElementById('joke');
   if (jokeElement) {
-    jokeElement.innerHTML = joke;
+    typeInto(jokeElement, decodeHtml(String(joke)));
   } else {
     console.error("Element with ID 'joke' not found");
   }
 }
 
-// FInitiate the joke API request
+// Initiate the joke API request
 function getJoke() {
   if (!window.APP_CONFIG?.api?.base_url) return;
-  var oReq = new XMLHttpRequest();
+  const oReq = new XMLHttpRequest();
   oReq.addEventListener('load', reqListener);
   oReq.open('GET', window.APP_CONFIG.api.base_url + '/jokes');
   oReq.send();
 }
 
-// Refresh the joke,
+// Refresh the joke
 function refreshJoke() {
   getJoke();
 }
