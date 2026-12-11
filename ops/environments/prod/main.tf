@@ -3,11 +3,11 @@ locals {
 }
 
 module "s3" {
-  source                        = "../../components/modules/s3"
-  environment                   = var.environment
-  bucket_name                   = local.bucket_name
-  force_destroy                 = var.force_destroy
-  cloudfront_distribution_arn   = module.cloudfront.cf_distribution_arn
+  source                      = "../../components/modules/s3"
+  environment                 = var.environment
+  bucket_name                 = local.bucket_name
+  force_destroy               = var.force_destroy
+  cloudfront_distribution_arn = module.cloudfront.cf_distribution_arn
 }
 
 module "cloudfront" {
@@ -20,6 +20,8 @@ module "cloudfront" {
   s3_bucket_id                   = module.s3.s3_bucket_id
   s3_bucket_regional_domain_name = module.s3.s3_bucket_regional_domain_name
   acm_certificate_arn            = module.acm.acm_certificate_arn
+  api_origin_domain_name         = module.apigateway.invoke_domain_name
+  api_origin_path                = module.apigateway.stage_path
 }
 
 module "acm" {
@@ -71,9 +73,12 @@ resource "aws_s3_object" "app_config" {
   bucket       = module.s3.s3_bucket_id
   key          = "conf/config.json"
   content_type = "application/json"
+  # Relative path: the browser calls the same origin it loaded from (apex or
+  # www), routed to API Gateway by the CloudFront /api/* behavior. The raw
+  # execute-api URL is never exposed.
   content = jsonencode({
     api = {
-      base_url = module.apigateway.api_base_url
+      base_url = "/api"
     }
   })
 }

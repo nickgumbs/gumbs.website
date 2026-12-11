@@ -13,6 +13,13 @@ CORS_HEADERS = {
     'Access-Control-Allow-Methods': '*'
 }
 
+# Jokes change weekly and are identical for every visitor, so let CloudFront
+# cache them hard — most requests then never reach Lambda/DynamoDB, which keeps
+# cost bounded under abuse. The visit counter mutates on every call, so it must
+# never be cached.
+JOKES_CACHE = 'public, max-age=86400'
+NO_STORE = 'no-store'
+
 
 def get_joke():
     size_item = jokes_table.get_item(Key={'week': 0})
@@ -32,11 +39,15 @@ def record_visit():
 
 
 def lambda_handler(event, context):
+    # Paths are served under /api/* (fronted by CloudFront); endswith keeps this
+    # tolerant of the prefix and of any direct (non-fronted) invocation.
     path = event.get('path', '')
-    if path == '/jokes':
+    if path.endswith('/jokes'):
         body = get_joke()
-    elif path == '/visit':
+        cache_control = JOKES_CACHE
+    elif path.endswith('/visit'):
         body = record_visit()
+        cache_control = NO_STORE
     else:
         return {
             'statusCode': 404,
@@ -46,6 +57,6 @@ def lambda_handler(event, context):
     return {
         'isBase64Encoded': False,
         'statusCode': 200,
-        'headers': CORS_HEADERS,
+        'headers': {**CORS_HEADERS, 'Cache-Control': cache_control},
         'body': body
     }

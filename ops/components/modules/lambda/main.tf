@@ -59,13 +59,14 @@ resource "aws_iam_role_policy_attachment" "lambda_policy_attach" {
 }
 
 resource "aws_lambda_function" "function" {
-  filename            = data.archive_file.lambda_zip.output_path
-  function_name       = var.function_name
-  role                = aws_iam_role.lambda_exec_role.arn
-  handler             = var.handler
-  source_code_hash    = data.archive_file.lambda_zip.output_base64sha256
-  runtime             = var.runtime
-  timeout             = 30
+  filename                       = data.archive_file.lambda_zip.output_path
+  function_name                  = var.function_name
+  role                           = aws_iam_role.lambda_exec_role.arn
+  handler                        = var.handler
+  source_code_hash               = data.archive_file.lambda_zip.output_base64sha256
+  runtime                        = var.runtime
+  timeout                        = var.timeout
+  reserved_concurrent_executions = var.reserved_concurrent_executions
 
   environment {
     variables = var.environment_variables

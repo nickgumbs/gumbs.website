@@ -36,3 +36,15 @@ variable "environment" {
   description = "Environment name (prod, staging, etc.)"
   type        = string
 }
+
+variable "timeout" {
+  description = "Function timeout in seconds. Kept low so a hung/abusive request can't bill long."
+  type        = number
+  default     = 5
+}
+
+variable "reserved_concurrent_executions" {
+  description = "Hard ceiling on concurrent executions (bounds Lambda + downstream DynamoDB cost under abuse). -1 disables the reservation."
+  type        = number
+  default     = 5
+}

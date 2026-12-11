@@ -37,3 +37,19 @@ variable "s3_bucket_id" {
   description = "S3 Bucket ID"
   type        = string
 }
+
+variable "api_origin_domain_name" {
+  description = "API Gateway execute-api host used as the /api/* origin."
+  type        = string
+}
+
+variable "api_origin_path" {
+  description = "Origin path (API Gateway stage) prefixed to /api/* requests, e.g. /prod."
+  type        = string
+}
+
+variable "api_path_pattern" {
+  description = "CloudFront path pattern routed to the API Gateway origin."
+  type        = string
+  default     = "/api/*"
+}
