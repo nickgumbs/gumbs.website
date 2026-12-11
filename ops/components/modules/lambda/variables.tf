@@ -44,7 +44,7 @@ variable "timeout" {
 }
 
 variable "reserved_concurrent_executions" {
-  description = "Hard ceiling on concurrent executions (bounds Lambda + downstream DynamoDB cost under abuse). -1 disables the reservation."
+  description = "Hard ceiling on concurrent executions (bounds Lambda + downstream DynamoDB cost under abuse). -1 disables the reservation. Default is -1 because this account's total concurrency limit is 10 and AWS requires >=10 unreserved, leaving no headroom to reserve; the account cap of 10 plus the API Gateway throttle already bound concurrency. Set a positive value once the account limit is raised."
   type        = number
-  default     = 5
+  default     = -1
 }
