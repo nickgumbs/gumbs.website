@@ -13,22 +13,12 @@ describe('Homepage', () => {
     }
   });
 
-  it('should verify site visitor count', () => {
-    homepage.visit('/');
-    homepage
-      .getSiteVisitorCount()
-      .invoke('text')
-      .then((count1) => {
-        const initialCount = Number(count1.match(/\d+/)[0]);
-        homepage.visit();
-        homepage
-          .getSiteVisitorCount()
-          .invoke('text')
-          .then((count2) => {
-            const newCount = Number(count2.match(/\d+/)[0]);
-            cy.wrap(initialCount).should('be.lt', newCount);
-          });
-      });
+  it('should log a site visit', () => {
+    // The redesign records visits server-side via /visit but renders no
+    // visible counter, so assert the request fires rather than a DOM count.
+    cy.intercept('*/visit').as('visit');
+    cy.visit('/');
+    cy.wait('@visit').its('request.url').should('match', /\/visit$/);
   });
 
   it('should verify joke module', () => {

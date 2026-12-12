@@ -2,7 +2,6 @@ export class Homepage {
   constructor() {
     this.elements = {};
     this.elements.image = '.image img';
-    this.elements.siteVisitorCount = '.count';
     this.elements.jokes = '#joke';
     this.elements.refreshButton = '#joke';
   }
@@ -17,10 +16,6 @@ export class Homepage {
 
   getImage() {
     return cy.get(this.elements.image);
-  }
-
-  getSiteVisitorCount() {
-    return cy.get(this.elements.siteVisitorCount);
   }
 
   getJokes() {
