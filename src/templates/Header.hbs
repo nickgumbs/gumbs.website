@@ -1,12 +1,18 @@
-<h1 class="header-h1">{{title}}</h1>
-<div class="objective">
-    <p>
-        {{~#each objective~}}
-        {{~#if template~}}
-        {{> (lookup this 'template') this}}
-        {{~else~}}
-        {{{items}}}
-        {{~/if~}}
-        {{~/each~}}
-    </p>
+<div class="hero">
+    <div class="cmd-line"><span class="prompt">$</span> whoami</div>
+    <h1 class="name">{{title}}</h1>
+    {{#if role}}
+    <div class="role"><span class="role-text" data-text="{{role}}"></span><span class="cursor" aria-hidden="true"></span></div>
+    {{/if}}
+    <div class="bio">
+        <p>
+            {{~#each objective~}}
+            {{~#if template~}}
+            {{> (lookup this 'template') this}}
+            {{~else~}}
+            {{{items}}}
+            {{~/if~}}
+            {{~/each~}}
+        </p>
+    </div>
 </div>

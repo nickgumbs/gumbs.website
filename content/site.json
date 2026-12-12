@@ -1,64 +1,7 @@
 {
-  "content": {
-    "thoughts": {
-      "title": "Deep Thoughts",
-      "anchor": "deep-thoughts",
-      "modules": [
-        {
-          "template": "module/Joke",
-          "description": "Click Me!",
-          "id": "joke"
-        }
-      ]
-    },
-    "cartoons": {
-      "title": "Cartoons",
-      "anchor": "cartoons",
-      "modules": [
-        {
-          "template": "media/Cartoon",
-          "src": "./assets/images/cartoons/cookie-jar-monster/cookieJar.svg",
-          "alt": "Cookie Jar Monster",
-          "width": "600px",
-          "height": "600px"
-        },
-        {
-          "template": "media/Cartoon",
-          "src": "./assets/images/cartoons/backstage-clown/clown.svg",
-          "alt": "Backstage Clown",
-          "width": "600px",
-          "height": "600px"
-        }
-      ]
-    },
-    "animation": {
-      "title": "Animation",
-      "anchor": "animation",
-      "modules": [
-        {
-          "template": "media/Video",
-          "src": "https://player.vimeo.com/video/514982216",
-          "id": "CabinFever",
-          "title": "Sunset",
-          "credit": "Cabin Fever - Jaden Smith"
-        },
-        {
-          "template": "media/Video",
-          "src": "https://player.vimeo.com/video/529806243",
-          "id": "SummerGirl",
-          "title": "Summer Girl",
-          "credit": "Summer Girl - Hush Forte ft. Q"
-        },
-        {
-          "template": "media/Video",
-          "src": "https://player.vimeo.com/video/520677980",
-          "title": "Wait, What?"
-        }
-      ]
-    }
-  },
   "header": {
     "title": "Nick Gumbs",
+    "role": "DevOps Engineer | Baltimore, Maryland",
     "objective": [
       {
         "items": "DevOps Engineer with 5+ years of experience supporting cloud-native web and backend systems through infrastructure automation, CI/CD pipelines, and platform reliability initiatives. Proven ability to improve deployment confidence, system resilience, and release quality at scale. You can follow me on "
@@ -75,10 +18,10 @@
       },
       {
         "template": "components/Link",
-        "items": "Twitter",
+        "items": "Bluesky",
         "rel": "external",
-        "href": "https://twitter.com/Nicky_Gumbs",
-        "aria-label": "Twitter"
+        "href": "https://bsky.app/profile/bit-chomper.bsky.social",
+        "aria-label": "Bluesky"
       },
       {
         "items": ", "
@@ -97,11 +40,22 @@
         "template": "components/Link",
         "items": "Letterboxd",
         "rel": "external",
-        "href": "https://letterboxd.com/nickgumbs/",
+        "href": "https://letterboxd.com/bit_chomper/",
         "aria-label": "Letterboxd"
       },
       {
         "items": "."
+      }
+    ]
+  },
+  "thoughts": {
+    "title": "Deep Thoughts",
+    "anchor": "deep-thoughts",
+    "modules": [
+      {
+        "template": "module/Joke",
+        "description": "tellMe",
+        "id": "joke"
       }
     ]
   },
@@ -116,16 +70,16 @@
       },
       {
         "template": "components/SocialLink",
-        "icon": "fa-twitter",
+        "icon": "bluesky",
         "rel": "external",
-        "href": "https://twitter.com/Nicky_Gumbs",
-        "aria-label": "Twitter"
+        "href": "https://bsky.app/profile/bit-chomper.bsky.social",
+        "aria-label": "Bluesky"
       },
       {
         "template": "components/SocialLink",
         "icon": "fa-ticket",
         "rel": "external",
-        "href": "https://letterboxd.com/nickgumbs/",
+        "href": "https://letterboxd.com/bit_chomper/",
         "aria-label": "Letterboxd"
       },
       {

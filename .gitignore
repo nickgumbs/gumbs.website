@@ -9,7 +9,9 @@ notes.txt
 *.tfstate.backup
 terraform.tfvars
 .terraform
+.envrc
 generated/
+public/data/homepage.json
 /test-results/
 /reports
 /blob-report/

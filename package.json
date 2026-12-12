@@ -10,8 +10,9 @@
     "cypress:run": "cypress run",
     "playwright:run": "playwright test",
     "prettier:format": "prettier --config .prettierrc '**/*.{js,ts,mjs,cjs,json,css}' --write",
-    "webpack:start": "webpack serve --config webpack.dev.js",
-    "webpack:build": "webpack --config webpack.prod.js"
+    "content:build": "node scripts/build-content.js",
+    "webpack:start": "node scripts/build-content.js && webpack serve --config webpack.dev.js",
+    "webpack:build": "node scripts/build-content.js && webpack --config webpack.prod.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
