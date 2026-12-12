@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+# Generated at build time from content/**/*.md
+public/data/homepage.json
+# Terraform provider lockfiles / vendored state
+**/.terraform
+**/*.tfstate
+**/*.tfstate.backup

@@ -10,7 +10,8 @@ function videoSrcs() {
   const srcs = [];
   for (const section of Object.values(data.content)) {
     for (const module of section.modules || []) {
-      if (module.template === 'media/Video' && module.src) srcs.push(module.src);
+      if (module.template === 'media/Video' && module.src)
+        srcs.push(module.src);
     }
   }
   return srcs;

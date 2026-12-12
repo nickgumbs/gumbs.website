@@ -106,7 +106,10 @@ test.describe('Homepage', () => {
           seen.add((await jokeElement.textContent())?.trim());
           return seen.size;
         },
-        { timeout: 15000, message: 'expected >1 distinct joke across refreshes' }
+        {
+          timeout: 15000,
+          message: 'expected >1 distinct joke across refreshes'
+        }
       )
       .toBeGreaterThan(1);
   });

@@ -10,6 +10,7 @@
     "cypress:run": "cypress run",
     "playwright:run": "playwright test",
     "prettier:format": "prettier --config .prettierrc '**/*.{js,ts,mjs,cjs,json,css}' --write",
+    "prettier:check": "prettier --config .prettierrc '**/*.{js,ts,mjs,cjs,json,css}' --check",
     "content:build": "node scripts/build-content.js",
     "webpack:start": "node scripts/build-content.js && webpack serve --config webpack.dev.js",
     "webpack:build": "node scripts/build-content.js && webpack --config webpack.prod.js"
