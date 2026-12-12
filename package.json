@@ -17,7 +17,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
     "@babel/core": "^7.25.7",
-    "@babel/preset-env": "^7.25.7",
+    "@babel/preset-env": "^8.1.5",
     "@estruyf/github-actions-reporter": "^1.9.2",
     "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.2",
