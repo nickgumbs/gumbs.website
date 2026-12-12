@@ -48,6 +48,17 @@ resource "aws_cloudfront_distribution" "website_cloudfront_distribution" {
     origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
   }
 
+  # Typo'd / deep static paths return 403 from S3 (OAC grants GetObject only, so
+  # a missing key is AccessDenied, not 404). Serve the site instead of raw S3 XML.
+  # Only 403 is remapped — NOT 404 — so the API's JSON 404 for unknown /api routes
+  # passes through unchanged (custom error responses are distribution-wide).
+  custom_error_response {
+    error_code            = 403
+    response_code         = 200
+    response_page_path    = "/${var.index_page}"
+    error_caching_min_ttl = 10
+  }
+
   restrictions {
     geo_restriction {
       restriction_type = "none"
