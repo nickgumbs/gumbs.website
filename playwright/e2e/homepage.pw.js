@@ -26,6 +26,12 @@ test.describe('Homepage', () => {
     expect((await visitReq).url()).toMatch(/\/visit$/);
   });
 
+  test('should render all video embeds', async ({ page }) => {
+    const frames = page.locator('.video-wrapper iframe');
+    await expect(frames).toHaveCount(data.content.animation.modules.length);
+    await expect(frames.first()).toHaveAttribute('src', /youtube\.com\/embed\//);
+  });
+
   test('should open a comic in the reader popup', async ({ page }) => {
     await page.locator('.cartoon-open').first().click();
     const dlg = page.locator('dialog.reader');
