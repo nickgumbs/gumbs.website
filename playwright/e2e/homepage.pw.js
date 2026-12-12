@@ -55,11 +55,22 @@ test.describe('Homepage', () => {
     }
   });
 
-  test('should open a comic in the reader popup', async ({ page }) => {
+  test('should open a comic in the reader popup, larger than inline', async ({
+    page
+  }) => {
+    // Tall viewport so the (square) popup isn't bounded by viewport height.
+    await page.setViewportSize({ width: 1200, height: 1000 });
+    const inline = page.locator('.cartoon-open img').first();
+    await inline.scrollIntoViewIfNeeded();
+    const inlineW = (await inline.boundingBox()).width;
     await page.locator('.cartoon-open').first().click();
     const dlg = page.locator('dialog.reader');
     await expect(dlg).toBeVisible();
-    await expect(dlg.locator('.reader-body img')).toBeVisible();
+    const popImg = dlg.locator('.reader-image img');
+    await expect(popImg).toBeVisible();
+    const popW = (await popImg.boundingBox()).width;
+    // A lightbox must not render the image smaller than it is inline.
+    expect(popW, 'popup image width vs inline').toBeGreaterThanOrEqual(inlineW);
     await page.locator('.reader-close').click();
     await expect(dlg).toBeHidden();
   });
