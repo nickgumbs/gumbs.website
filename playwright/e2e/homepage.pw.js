@@ -29,7 +29,30 @@ test.describe('Homepage', () => {
   test('should render all video embeds', async ({ page }) => {
     const frames = page.locator('.video-wrapper iframe');
     await expect(frames).toHaveCount(data.content.animation.modules.length);
-    await expect(frames.first()).toHaveAttribute('src', /youtube\.com\/embed\//);
+    const count = await frames.count();
+    for (let i = 0; i < count; i++) {
+      const frame = frames.nth(i);
+      await expect(frame).toHaveAttribute('src', /youtube\.com\/embed\//);
+      await frame.scrollIntoViewIfNeeded();
+      // The player must have real layout size AND an uncollapsed content box.
+      // A stray class="video" on the iframe applies the aspect-ratio padding
+      // meant for the container, squashing the player to ~1px (blank embed).
+      const box = await frame.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const s = getComputedStyle(el);
+        return {
+          w: r.width,
+          h: r.height,
+          contentH:
+            el.clientHeight -
+            parseFloat(s.paddingTop) -
+            parseFloat(s.paddingBottom)
+        };
+      });
+      expect(box.w, `video ${i} width`).toBeGreaterThan(100);
+      expect(box.h, `video ${i} height`).toBeGreaterThan(100);
+      expect(box.contentH, `video ${i} content height`).toBeGreaterThan(100);
+    }
   });
 
   test('should open a comic in the reader popup', async ({ page }) => {
