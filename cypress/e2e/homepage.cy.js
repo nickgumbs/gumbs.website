@@ -21,6 +21,15 @@ describe('Homepage', () => {
     cy.wait('@visit').its('request.url').should('match', /\/visit$/);
   });
 
+  it('should open a comic in the reader popup', () => {
+    homepage.visit();
+    homepage.getCartoons().first().click();
+    homepage.getReader().should('be.visible');
+    homepage.getReader().find('.reader-body img').should('be.visible');
+    homepage.getReaderClose().click();
+    homepage.getReader().should('not.be.visible');
+  });
+
   it('should verify joke module', () => {
     homepage.visit('/');
     homepage
