@@ -420,12 +420,51 @@ a.section-hash:hover {
   margin-bottom: var(--space-md);
 }
 
+/* The comic is a button that opens a larger view in the reader dialog. */
+.cartoon-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.cartoon-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .cartoon img {
   display: block;
   width: 100%;
   height: auto;
   background: #ffffff;
   padding: clamp(14px, 3vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.15s ease;
+}
+
+.cartoon-open:hover img,
+.cartoon-open:focus-visible img {
+  border-color: var(--accent);
+}
+
+/* Comic shown large inside the reader dialog. */
+.reader-image {
+  display: flex;
+  justify-content: center;
+}
+
+.reader-image img {
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  padding: clamp(10px, 2vw, 18px);
   border: 1px solid var(--border);
   border-radius: 12px;
 }

@@ -4,6 +4,9 @@ export class Homepage {
     this.elements.image = '.image img';
     this.elements.jokes = '#joke';
     this.elements.refreshButton = '#joke';
+    this.elements.cartoon = '.cartoon-open';
+    this.elements.reader = 'dialog.reader';
+    this.elements.readerClose = '.reader-close';
   }
 
   visit() {
@@ -24,6 +27,18 @@ export class Homepage {
 
   getRefreshButton() {
     return cy.get(this.elements.refreshButton);
+  }
+
+  getCartoons() {
+    return cy.get(this.elements.cartoon);
+  }
+
+  getReader() {
+    return cy.get(this.elements.reader);
+  }
+
+  getReaderClose() {
+    return cy.get(this.elements.readerClose);
   }
 }
 

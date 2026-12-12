@@ -26,6 +26,15 @@ test.describe('Homepage', () => {
     expect((await visitReq).url()).toMatch(/\/visit$/);
   });
 
+  test('should open a comic in the reader popup', async ({ page }) => {
+    await page.locator('.cartoon-open').first().click();
+    const dlg = page.locator('dialog.reader');
+    await expect(dlg).toBeVisible();
+    await expect(dlg.locator('.reader-body img')).toBeVisible();
+    await page.locator('.reader-close').click();
+    await expect(dlg).toBeHidden();
+  });
+
   test('should verify joke module', async ({ homePage }) => {
     const jokeElement = await homePage.joke.getJokes();
     const refreshButton = await homePage.joke.getRefreshButton();
