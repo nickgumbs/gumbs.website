@@ -7,6 +7,10 @@ import fs from 'fs';
 import path from 'path';
 
 test.describe('Lighthouse', () => {
+  // A full Lighthouse audit (launch + navigate + analyze) exceeds Playwright's
+  // 30s default test timeout; give it room.
+  test.describe.configure({ timeout: 120000 });
+
   test('should verify Lighthouse Performance and Accesibility scores', async () => {
     let branchName = getCurrentGitBranch();
     branchName = branchName.replace(/[\/\.]/g, '-');

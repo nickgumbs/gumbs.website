@@ -13,11 +13,11 @@ CORS_HEADERS = {
     'Access-Control-Allow-Methods': '*'
 }
 
-# Jokes change weekly and are identical for every visitor, so let CloudFront
-# cache them hard — most requests then never reach Lambda/DynamoDB, which keeps
-# cost bounded under abuse. The visit counter mutates on every call, so it must
-# never be cached.
-JOKES_CACHE = 'public, max-age=86400'
+# Neither endpoint may be cached: get_joke() returns a RANDOM joke on every call
+# (the refresh button must show a new one each click) and record_visit() mutates
+# the counter. CloudFront honors these Cache-Control values. Abuse cost is bounded
+# by the API Gateway throttle (5 rps / 10 burst) and the Lambda concurrency cap,
+# not by caching.
 NO_STORE = 'no-store'
 
 
@@ -44,7 +44,7 @@ def lambda_handler(event, context):
     path = event.get('path', '')
     if path.endswith('/jokes'):
         body = get_joke()
-        cache_control = JOKES_CACHE
+        cache_control = NO_STORE
     elif path.endswith('/visit'):
         body = record_visit()
         cache_control = NO_STORE
