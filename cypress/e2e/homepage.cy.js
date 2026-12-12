@@ -72,19 +72,28 @@ describe('Homepage', () => {
 
   it('should verify joke module', () => {
     homepage.visit('/');
+    const seen = new Set();
     homepage
       .getJokes()
-      .as('joke')
       .invoke('text')
-      .then((firstJoke) => {
-        cy.get('@joke').click();
-        cy.get('@joke')
-          .invoke('text')
-          .should('not.equal', firstJoke)
-          .then((secondJoke) => {
-            homepage.getRefreshButton().click();
-            cy.get('@joke').invoke('text').should('not.equal', secondJoke);
-          });
-      });
+      .then((t) => seen.add(t.trim()));
+
+    // A working random endpoint yields more than one distinct joke across
+    // refreshes. Asserting that each refresh changes the text is flaky — the
+    // same joke can repeat ~1/38 of the time — so refresh several times and
+    // require at least two distinct jokes.
+    Cypress._.times(8, () => {
+      homepage.getRefreshButton().click();
+      cy.wait('@jokes');
+      homepage
+        .getJokes()
+        .should('not.have.text', '')
+        .invoke('text')
+        .then((t) => seen.add(t.trim()));
+    });
+
+    cy.then(() => {
+      expect(seen.size, 'distinct jokes across refreshes').to.be.greaterThan(1);
+    });
   });
 });

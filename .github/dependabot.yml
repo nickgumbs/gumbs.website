@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # npm dependencies. Grouped into one PR per run so a batch of minor/patch
+  # bumps triggers a single CI run, not one per package.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  # Keeps the pinned GitHub Actions SHAs current (Dependabot updates the SHA and
+  # the trailing version comment together).
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"

@@ -84,24 +84,30 @@ test.describe('Homepage', () => {
     await expect(dlg).toBeHidden();
   });
 
-  test('should verify joke module', async ({ homePage }) => {
+  test('should verify joke module', async ({ homePage, page }) => {
     const jokeElement = await homePage.joke.getJokes();
     const refreshButton = await homePage.joke.getRefreshButton();
 
     await expect(jokeElement).toBeVisible();
     await expect(jokeElement).not.toHaveText('');
-    const initialJoke = await jokeElement.textContent();
 
-    await jokeElement.click();
-    await expect(jokeElement).toBeVisible();
-    await expect(jokeElement).not.toHaveText('');
-
-    const secondJoke = await jokeElement.textContent();
-    await expect(jokeElement).not.toContainText(initialJoke);
-
-    await refreshButton.click();
-    await expect(jokeElement).toBeVisible();
-    await expect(jokeElement).not.toHaveText('');
-    await expect(jokeElement).not.toContainText(secondJoke);
+    // A working random endpoint yields more than one distinct joke across
+    // refreshes. Asserting that *every* refresh changes the text is flaky — the
+    // same joke can repeat ~1/38 of the time — so refresh until we've seen two
+    // distinct jokes (astronomically reliable with 38 jokes).
+    const seen = new Set([(await jokeElement.textContent())?.trim()]);
+    await expect
+      .poll(
+        async () => {
+          const resp = page.waitForResponse('**/jokes').catch(() => null);
+          await refreshButton.click();
+          await resp;
+          await expect(jokeElement).not.toHaveText('');
+          seen.add((await jokeElement.textContent())?.trim());
+          return seen.size;
+        },
+        { timeout: 15000, message: 'expected >1 distinct joke across refreshes' }
+      )
+      .toBeGreaterThan(1);
   });
 });
