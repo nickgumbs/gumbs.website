@@ -70,8 +70,8 @@ resource "aws_api_gateway_integration_response" "jokes_options_response" {
 
   response_parameters = {
     "method.response.header.Access-Control-Allow-Headers" = "'*'"
-    "method.response.header.Access-Control-Allow-Methods" = "'*'"
-    "method.response.header.Access-Control-Allow-Origin"  = "'*'"
+    "method.response.header.Access-Control-Allow-Methods" = "'GET,OPTIONS'"
+    "method.response.header.Access-Control-Allow-Origin"  = "'${var.allow_origin}'"
   }
 
   depends_on = [
@@ -147,8 +147,8 @@ resource "aws_api_gateway_integration_response" "visit_options_response" {
 
   response_parameters = {
     "method.response.header.Access-Control-Allow-Headers" = "'*'"
-    "method.response.header.Access-Control-Allow-Methods" = "'*'"
-    "method.response.header.Access-Control-Allow-Origin"  = "'*'"
+    "method.response.header.Access-Control-Allow-Methods" = "'GET,OPTIONS'"
+    "method.response.header.Access-Control-Allow-Origin"  = "'${var.allow_origin}'"
   }
 
   depends_on = [
@@ -202,7 +202,8 @@ resource "aws_api_gateway_deployment" "deployment" {
       aws_api_gateway_integration.jokes_integration.id,
       aws_api_gateway_integration.jokes_options_integration.id,
       aws_api_gateway_integration.visit_integration.id,
-      aws_api_gateway_integration.visit_options_integration.id
+      aws_api_gateway_integration.visit_options_integration.id,
+      var.allow_origin
     ]))
   }
 

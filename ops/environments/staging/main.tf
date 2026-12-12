@@ -55,6 +55,8 @@ module "lambda" {
   environment_variables = {
     JOKES_TABLE    = module.dynamodb.jokes_table_name
     VISITORS_TABLE = module.dynamodb.visitor_table_name
+    # Local dev + Cypress run on localhost:8080 but call the staging API.
+    ALLOWED_ORIGINS = "https://staging.gumbs.me,http://localhost:8080"
   }
   dynamodb_table_arns = [
     module.dynamodb.jokes_table_arn,
@@ -68,6 +70,7 @@ module "apigateway" {
   environment          = var.environment
   lambda_invoke_arn    = module.lambda.invoke_arn
   lambda_function_name = module.lambda.function_name
+  allow_origin         = "https://staging.gumbs.me"
 }
 
 data "aws_route53_zone" "hosted_zone" {

@@ -52,8 +52,9 @@ module "lambda" {
   runtime       = "python3.12"
   environment   = var.environment
   environment_variables = {
-    JOKES_TABLE    = module.dynamodb.jokes_table_name
-    VISITORS_TABLE = module.dynamodb.visitor_table_name
+    JOKES_TABLE     = module.dynamodb.jokes_table_name
+    VISITORS_TABLE  = module.dynamodb.visitor_table_name
+    ALLOWED_ORIGINS = "https://gumbs.me"
   }
   dynamodb_table_arns = [
     module.dynamodb.jokes_table_arn,
@@ -67,6 +68,7 @@ module "apigateway" {
   environment          = var.environment
   lambda_invoke_arn    = module.lambda.invoke_arn
   lambda_function_name = module.lambda.function_name
+  allow_origin         = "https://gumbs.me"
 }
 
 data "aws_route53_zone" "hosted_zone" {

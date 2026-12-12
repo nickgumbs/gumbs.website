@@ -18,6 +18,11 @@ variable "lambda_function_name" {
   type        = string
 }
 
+variable "allow_origin" {
+  description = "Browser origin returned by the CORS preflight (OPTIONS). The Lambda echoes any allow-listed origin on GET responses; simple GETs aren't preflighted, so this mainly covers preflighted requests."
+  type        = string
+}
+
 variable "throttle_rate_limit" {
   description = "Steady-state requests/second allowed across all methods."
   type        = number
