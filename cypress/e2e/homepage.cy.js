@@ -18,7 +18,9 @@ describe('Homepage', () => {
     // visible counter, so assert the request fires rather than a DOM count.
     cy.intercept('*/visit').as('visit');
     cy.visit('/');
-    cy.wait('@visit').its('request.url').should('match', /\/visit$/);
+    cy.wait('@visit')
+      .its('request.url')
+      .should('match', /\/visit$/);
   });
 
   it('should open a comic in the reader popup', () => {
