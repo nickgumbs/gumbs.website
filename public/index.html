@@ -104,7 +104,7 @@
 
   <body data-page="home">
     <div class="page-wrapper">
-      <div class="topbar">
+      <nav class="topbar" aria-label="Site">
         <a class="logo" href="/" aria-label="Nick Gumbs — home">
           <svg
             version="1.0"
@@ -132,7 +132,7 @@
           </a>
           <button class="theme-toggle theme-toggle--bar" type="button" aria-label="Toggle light or dark theme"></button>
         </div>
-      </div>
+      </nav>
       <header id="header" role="banner"></header>
       <main id="content" role="main"></main>
       <footer id="footer" role="contentinfo"></footer>
@@ -140,8 +140,11 @@
 
     <!-- Wide-screen theme toggle: floats to the viewport's right edge, outside
          the column. Lives at body level so position:fixed is relative to the
-         viewport (the blurred sticky header would otherwise trap it). -->
-    <button class="theme-toggle theme-toggle--float" type="button" aria-label="Toggle light or dark theme"></button>
+         viewport (the blurred sticky header would otherwise trap it). Wrapped in
+         a labeled landmark so the control is contained by a region (a11y). -->
+    <nav class="theme-float" aria-label="Theme">
+      <button class="theme-toggle theme-toggle--float" type="button" aria-label="Toggle light or dark theme"></button>
+    </nav>
 
     <!-- Writing reading view: native <dialog> built from markdown, no separate URL.
          The browser handles backdrop, Esc-to-close, and focus for us. -->

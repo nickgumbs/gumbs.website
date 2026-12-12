@@ -18,17 +18,12 @@ test.describe('Homepage', () => {
     }
   });
 
-  test('should verify site visitor count', async ({ homePage }) => {
-    const visitorCountElement =
-      await homePage.visitorCount.getSiteVisitorCount();
-    const initialCount = Number(
-      (await visitorCountElement.textContent()).match(/\d+/)[0]
-    );
+  test('should log a site visit on load', async ({ homePage, page }) => {
+    // The redesign records visits via /visit but renders no visible counter,
+    // so assert the request fires on load rather than a DOM count.
+    const visitReq = page.waitForRequest('**/visit');
     await homePage.goto();
-    const secondCount = Number(
-      (await visitorCountElement.textContent()).match(/\d+/)[0]
-    );
-    await expect(initialCount).toBeLessThan(secondCount);
+    expect((await visitReq).url()).toMatch(/\/visit$/);
   });
 
   test('should verify joke module', async ({ homePage }) => {
