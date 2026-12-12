@@ -7,6 +7,13 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Wait before proposing a freshly published version so the community has
+    # time to catch a hijacked/malicious release before it reaches a PR here.
+    # Longer for majors, shorter for patches (often security fixes).
+    cooldown:
+      semver-major-days: 7
+      semver-minor-days: 5
+      semver-patch-days: 3
     groups:
       npm-minor-patch:
         update-types:
@@ -19,6 +26,8 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns:
