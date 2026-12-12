@@ -41,6 +41,15 @@ test.describe('Homepage', () => {
     await expect(dlg).toBeHidden();
   });
 
+  test('should open a writing piece in the reader popup', async ({ page }) => {
+    await page.locator('.writing-open').first().click();
+    const dlg = page.locator('dialog.reader');
+    await expect(dlg).toBeVisible();
+    await expect(dlg.locator('.reader-doc .reader-title')).toBeVisible();
+    await page.locator('.reader-close').click();
+    await expect(dlg).toBeHidden();
+  });
+
   test('should verify joke module', async ({ homePage }) => {
     const jokeElement = await homePage.joke.getJokes();
     const refreshButton = await homePage.joke.getRefreshButton();
